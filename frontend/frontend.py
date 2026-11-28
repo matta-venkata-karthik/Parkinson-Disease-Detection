@@ -61,9 +61,11 @@ if LOGO_PATH.is_file():
 
         st.markdown(
             f"""
-            <div style="text-align:center;">
+            <div style="text-align:center; padding:10px;">
                 <img src="data:image/png;base64,{encoded}"
-                     style="width:170px; height:auto;">
+                     alt="Parkinson Disease Detection Agent Logo"
+                     style="width:170px; max-width:100%;
+                            height:auto; display:block; margin:auto;">
             </div>
             """,
             unsafe_allow_html=True,
@@ -71,7 +73,10 @@ if LOGO_PATH.is_file():
     except Exception as exc:
         st.error(f"Unable to display logo: {exc}")
 else:
-    st.markdown("🧠")
+    st.markdown(
+        '<div style="text-align:center;font-size:42px;">🧠</div>',
+        unsafe_allow_html=True,
+    )
 
 
 # ==========================================================
