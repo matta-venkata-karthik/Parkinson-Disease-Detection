@@ -26,6 +26,16 @@ FAVICON_PATH = ASSETS_DIR / "favicon.ico"
 LOGO_PATH = ASSETS_DIR / "logo.png"
 FRONTEND_BANNER = IMAGES_DIR / "frontend_banner.png"
 
+# Temporary diagnostics
+st.write("Frontend directory:", FRONTEND_DIR)
+st.write("Assets directory:", ASSETS_DIR)
+
+st.write("Banner path:", FRONTEND_BANNER)
+st.write("Banner exists:", FRONTEND_BANNER.is_file())
+
+st.write("Logo path:", LOGO_PATH)
+st.write("Logo exists:", LOGO_PATH.is_file())
+
 
 # ==========================================================
 # PAGE CONFIGURATION
