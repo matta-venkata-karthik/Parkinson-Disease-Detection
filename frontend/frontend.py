@@ -17,6 +17,18 @@ from utils.session import initialize_session
 
 
 # ==========================================================
+# PAGE CONFIGURATION
+# ==========================================================
+
+st.set_page_config(
+    page_title="Parkinson Disease Detection Agent",
+    page_icon=str(FAVICON_PATH) if FAVICON_PATH.exists() else "🧠",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
+
+
+# ==========================================================
 # PROJECT PATHS
 # ==========================================================
 
@@ -70,18 +82,6 @@ with st.sidebar:
             """,
             unsafe_allow_html=True,
         )
-
-# ==========================================================
-# PAGE CONFIGURATION
-# ==========================================================
-
-st.set_page_config(
-    page_title="Parkinson Disease Detection Agent",
-    page_icon=str(FAVICON_PATH) if FAVICON_PATH.exists() else "🧠",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
-
 
 
 # ==========================================================
@@ -200,24 +200,6 @@ else:
 
 
 # ==========================================================
-# RESPONSIVE FRONTEND BANNER
-# ==========================================================
-
-if FRONTEND_BANNER.is_file():
-    try:
-        # Use the actual file path. Streamlit reads and serves the image.
-        st.image(
-            str(FRONTEND_BANNER),
-            caption=None,
-            use_container_width=True,
-        )
-    except Exception as exc:
-        st.warning(f"Unable to display frontend banner: {exc}")
-else:
-    st.warning(f"Frontend banner not found: {FRONTEND_BANNER}")
-
-
-# ==========================================================
 # HELPER FUNCTIONS
 # ==========================================================
 
@@ -304,23 +286,6 @@ with st.sidebar:
         'font-weight:700;">Parkinson Disease Detection Agent</div>',
         unsafe_allow_html=True,
     )
-
-    if LOGO_PATH.is_file():
-        try:
-            # Use the real asset path rather than an HTML <img> URL.
-            st.image(
-                str(LOGO_PATH),
-                width=170,
-                caption=None,
-            )
-        except Exception as exc:
-            st.warning(f"Unable to display logo.png: {exc}")
-    else:
-        st.markdown(
-            '<div style="text-align:center; font-size:42px;">🧠</div>',
-            unsafe_allow_html=True,
-        )
-        st.caption(f"Logo file not found: {LOGO_PATH}")
 
     st.divider()
 
