@@ -28,6 +28,52 @@ LOGO_PATH = ASSETS_DIR / "logo.png"
 FRONTEND_BANNER = IMAGES_DIR / "frontend_banner.png"
 
 # ==========================================================
+# RESPONSIVE FRONTEND BANNER
+# ==========================================================
+
+if FRONTEND_BANNER.is_file():
+    try:
+        image_bytes = FRONTEND_BANNER.read_bytes()
+        encoded = base64.b64encode(image_bytes).decode("utf-8")
+
+        st.markdown(
+            f"""
+            <img src="data:image/png;base64,{encoded}"
+                 style="width:100%; height:auto; display:block;
+                        border-radius:12px;">
+            """,
+            unsafe_allow_html=True,
+        )
+    except Exception as exc:
+        st.error(f"Unable to display frontend banner: {exc}")
+else:
+    st.warning(f"Frontend banner not found: {FRONTEND_BANNER}")
+
+# ==========================================================
+# SIDEBAR LOGO
+# ==========================================================
+
+if LOGO_PATH.is_file():
+    try:
+        image_bytes = LOGO_PATH.read_bytes()
+        encoded = base64.b64encode(image_bytes).decode("utf-8")
+
+        st.markdown(
+            f"""
+            <div style="text-align:center;">
+                <img src="data:image/png;base64,{encoded}"
+                     style="width:170px; height:auto;">
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    except Exception as exc:
+        st.error(f"Unable to display logo: {exc}")
+else:
+    st.markdown("🧠")
+
+
+# ==========================================================
 # PAGE CONFIGURATION
 # ==========================================================
 
