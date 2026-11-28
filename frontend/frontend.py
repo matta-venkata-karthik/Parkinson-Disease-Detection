@@ -23,23 +23,6 @@ FRONTEND_DIR = Path(__file__).resolve().parent
 ASSETS_DIR = FRONTEND_DIR / "assets"
 IMAGES_DIR = ASSETS_DIR / "images"
 
-FAVICON_PATH = ASSETS_DIR / "favicon.ico"
-LOGO_PATH = ASSETS_DIR / "logo.png"
-FRONTEND_BANNER = IMAGES_DIR / "frontend_banner.png"
-
-
-if FRONTEND_BANNER.is_file():
-    st.image(
-        FRONTEND_BANNER.read_bytes(),
-        use_container_width=True,
-    )
-    
-if LOGO_PATH.is_file():
-    st.sidebar.image(
-        LOGO_PATH.read_bytes(),
-        width=170,
-    )
-
 
 # ==========================================================
 # PAGE CONFIGURATION
