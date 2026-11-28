@@ -29,42 +29,16 @@ FRONTEND_BANNER = IMAGES_DIR / "frontend_banner.png"
 
 
 if FRONTEND_BANNER.is_file():
-    try:
-        banner = Image.open(FRONTEND_BANNER).convert("RGB")
-
-        buffer = BytesIO()
-        banner.save(buffer, format="PNG")
-
-        st.image(
-            buffer.getvalue(),
-            use_container_width=True,
-        )
-
-    except Exception as exc:
-        st.error(f"Unable to display frontend banner: {exc}")
-else:
-    st.warning(f"Frontend banner not found: {FRONTEND_BANNER}")
-
-if LOGO_PATH.is_file():
-    try:
-        logo = Image.open(LOGO_PATH).convert("RGBA")
-
-        buffer = BytesIO()
-        logo.save(buffer, format="PNG")
-
-        st.image(
-            buffer.getvalue(),
-            width=170,
-        )
-
-    except Exception as exc:
-        st.error(f"Unable to display logo.png: {exc}")
-else:
-    st.markdown(
-        '<div style="text-align:center; font-size:42px;">🧠</div>',
-        unsafe_allow_html=True,
+    st.image(
+        FRONTEND_BANNER.read_bytes(),
+        use_container_width=True,
     )
-    st.caption(f"Logo file not found: {LOGO_PATH}")
+    
+if LOGO_PATH.is_file():
+    st.sidebar.image(
+        LOGO_PATH.read_bytes(),
+        width=170,
+    )
 
 
 # ==========================================================
