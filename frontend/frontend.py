@@ -54,30 +54,22 @@ else:
 # SIDEBAR LOGO
 # ==========================================================
 
-if LOGO_PATH.is_file():
-    try:
-        image_bytes = LOGO_PATH.read_bytes()
-        encoded = base64.b64encode(image_bytes).decode("utf-8")
+with st.sidebar:
+    if LOGO_PATH.is_file():
+        encoded_logo = base64.b64encode(
+            LOGO_PATH.read_bytes()
+        ).decode("utf-8")
 
         st.markdown(
             f"""
-            <div style="text-align:center; padding:10px;">
-                <img src="data:image/png;base64,{encoded}"
-                     alt="Parkinson Disease Detection Agent Logo"
-                     style="width:170px; max-width:100%;
-                            height:auto; display:block; margin:auto;">
-            </div>
+            <img
+                src="data:image/png;base64,{encoded_logo}"
+                width="170"
+                style="display:block;margin:auto;"
+            />
             """,
             unsafe_allow_html=True,
         )
-    except Exception as exc:
-        st.error(f"Unable to display logo: {exc}")
-else:
-    st.markdown(
-        '<div style="text-align:center;font-size:42px;">🧠</div>',
-        unsafe_allow_html=True,
-    )
-
 
 # ==========================================================
 # PAGE CONFIGURATION
