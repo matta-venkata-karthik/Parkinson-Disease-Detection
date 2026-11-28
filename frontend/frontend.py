@@ -27,21 +27,13 @@ LOGO_PATH = ASSETS_DIR / "logo.png"
 FRONTEND_BANNER = IMAGES_DIR / "frontend_banner.png"
 
 
-for name, path in [
-    ("Banner", FRONTEND_BANNER),
-    ("Logo", LOGO_PATH),
-]:
-    st.write(f"### {name}")
-    st.write("Exists:", path.exists())
-    st.write("File size:", path.stat().st_size, "bytes")
-
-    try:
-        img = Image.open(path)
-        img.verify()
-        st.write("Image format:", img.format)
-        st.success("Image file is valid")
-    except Exception as e:
-        st.error(f"Image validation failed: {e}")
+if FRONTEND_BANNER.is_file():
+    banner = Image.open(FRONTEND_BANNER)
+    st.image(banner, use_container_width=True)
+    
+if LOGO_PATH.is_file():
+    logo = Image.open(LOGO_PATH)
+    st.sidebar.image(logo, width=170)
 
 
 # ==========================================================
