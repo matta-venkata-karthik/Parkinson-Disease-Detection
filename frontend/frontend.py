@@ -39,6 +39,8 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+st.write("Favicon path:", FAVICON_PATH)
+st.write("Favicon exists:", FAVICON_PATH.is_file())
 
 # ==========================================================
 # RESPONSIVE FRONTEND BANNER
