@@ -25,7 +25,6 @@ IMAGES_DIR = ASSETS_DIR / "images"
 
 FAVICON_PATH = ASSETS_DIR / "favicon.ico"
 LOGO_PATH = ASSETS_DIR / "logo.png"
-FRONTEND_BANNER = IMAGES_DIR / "frontend_banner.png"
 
 
 # ==========================================================
