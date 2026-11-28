@@ -2,6 +2,7 @@ import time
 from pathlib import Path
 
 import requests
+import base64
 import streamlit as st
 
 from utils.api_client import (
