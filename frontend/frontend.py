@@ -17,18 +17,6 @@ from utils.session import initialize_session
 
 
 # ==========================================================
-# PAGE CONFIGURATION
-# ==========================================================
-
-st.set_page_config(
-    page_title="Parkinson Disease Detection Agent",
-    page_icon=str(FAVICON_PATH) if FAVICON_PATH.exists() else "🧠",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
-
-
-# ==========================================================
 # PROJECT PATHS
 # ==========================================================
 
@@ -39,6 +27,18 @@ IMAGES_DIR = ASSETS_DIR / "images"
 FAVICON_PATH = ASSETS_DIR / "favicon.ico"
 LOGO_PATH = ASSETS_DIR / "logo.png"
 FRONTEND_BANNER = IMAGES_DIR / "frontend_banner.png"
+
+# ==========================================================
+# PAGE CONFIGURATION
+# ==========================================================
+
+st.set_page_config(
+    page_title="Parkinson Disease Detection Agent",
+    page_icon=str(FAVICON_PATH) if FAVICON_PATH.exists() else "🧠",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
+
 
 # ==========================================================
 # RESPONSIVE FRONTEND BANNER
