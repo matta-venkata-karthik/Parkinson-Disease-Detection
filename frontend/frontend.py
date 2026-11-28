@@ -10,7 +10,7 @@ from utils.api_client import (
     get_reports,
     get_api_url,
 )
-
+from PIL import Image
 from utils.session import initialize_session
 
 
@@ -26,15 +26,22 @@ FAVICON_PATH = ASSETS_DIR / "favicon.ico"
 LOGO_PATH = ASSETS_DIR / "logo.png"
 FRONTEND_BANNER = IMAGES_DIR / "frontend_banner.png"
 
-# Temporary diagnostics
-st.write("Frontend directory:", FRONTEND_DIR)
-st.write("Assets directory:", ASSETS_DIR)
 
-st.write("Banner path:", FRONTEND_BANNER)
-st.write("Banner exists:", FRONTEND_BANNER.is_file())
+for name, path in [
+    ("Banner", FRONTEND_BANNER),
+    ("Logo", LOGO_PATH),
+]:
+    st.write(f"### {name}")
+    st.write("Exists:", path.exists())
+    st.write("File size:", path.stat().st_size, "bytes")
 
-st.write("Logo path:", LOGO_PATH)
-st.write("Logo exists:", LOGO_PATH.is_file())
+    try:
+        img = Image.open(path)
+        img.verify()
+        st.write("Image format:", img.format)
+        st.success("Image file is valid")
+    except Exception as e:
+        st.error(f"Image validation failed: {e}")
 
 
 # ==========================================================
