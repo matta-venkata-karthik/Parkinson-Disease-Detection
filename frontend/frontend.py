@@ -24,7 +24,7 @@ FRONTEND_DIR = Path(__file__).resolve().parent
 ASSETS_DIR = FRONTEND_DIR / "assets"
 IMAGES_DIR = ASSETS_DIR / "images"
 
-FAVICON_PATH = ASSETS_DIR / "favicon.ico"
+FAVICON_PATH = ASSETS_DIR / "favicon.png"
 LOGO_PATH = ASSETS_DIR / "logo.png"
 FRONTEND_BANNER = IMAGES_DIR / "frontend_banner.png"
 
@@ -39,8 +39,6 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-st.write("Favicon path:", FAVICON_PATH)
-st.write("Favicon exists:", FAVICON_PATH.is_file())
 
 # ==========================================================
 # RESPONSIVE FRONTEND BANNER
